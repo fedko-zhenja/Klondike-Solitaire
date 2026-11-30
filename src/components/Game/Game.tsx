@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { Column } from "../Column/Column";
 import { StockCard } from "../StockCard/StockCard";
 import { WasteCard } from "../WasteCard/WasteCard";
@@ -13,19 +13,16 @@ export interface ICard {
   name: string;
 }
 
+const deck = createDeck();
+const shuffledDeck = shuffleDeck(deck);
+
 export const Game = () => {
   const [wasteDeck, setWasteDeck] = useState<TCard[]>([]);
   const [stockDeck, setStockDeck] = useState<TCard[]>(() => {
-    const deck = createDeck();
-    const shuffledDeck = shuffleDeck(deck);
-    console.log("stockDeck1", deck, shuffledDeck);
     return shuffledDeck.slice(28, 52);
   });
 
   const [columns, setColumns] = useState<TCard[][]>(() => {
-    const deck = createDeck();
-    const shuffledDeck = shuffleDeck(deck);
-    console.log("columns2", deck, shuffledDeck);
     const emptyColumns = Array.from({ length: 7 }, () => []);
     return fillColumnsWithCards(shuffledDeck, emptyColumns);
   });
@@ -68,10 +65,6 @@ export const Game = () => {
       }),
     );
   }, []);
-
-  // useEffect(() => {
-  //   console.log("Waste Deck:", wasteDeck);
-  // }, [wasteDeck]);
 
   const handleCanMoveCardToColumn = useCallback(
     (card: TCard, columnIndex: number) => {
