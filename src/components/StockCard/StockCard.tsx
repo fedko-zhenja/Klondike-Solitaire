@@ -1,4 +1,4 @@
-import { useGameContext } from "../../GameContext";
+import { useGameContext } from "../../context/GameContext";
 import "./StockCard.css";
 
 export const StockCard = () => {

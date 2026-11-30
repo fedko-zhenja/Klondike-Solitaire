@@ -6,7 +6,7 @@ import { FoundationsColumns } from "../FoundationsColumns/FoundationsColumns";
 import { CustomDragLayer } from "../CustomDragLayer/CustomDragLayer";
 import { createDeck, shuffleDeck, fillColumnsWithCards, openCard, isWin, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../helper";
 import type { TCard } from "../../helper";
-import { GameProvider } from "../../GameContext";
+import { GameProvider } from "../../context/GameProvider";
 import "./Game.css";
 
 export interface ICard {
@@ -171,22 +171,10 @@ export const Game = () => {
   return (
     <GameProvider
       value={{
-        wasteDeck,
-        setWasteDeck,
-        stockDeck,
-        setStockDeck,
-        columns,
-        setColumns,
-        foundationsColumns,
-        setFoundationsColumns,
-        isGameWon,
-        setIsGameWon,
         stockCardClick,
-        handleRestartStockDeck,
         onDropCardFromWasteToColumn,
         canMoveCardToColumn: handleCanMoveCardToColumn,
         onDropCardFromColumnToOtherColumn,
-        handleCanMoveCardToFoundationColumn,
         onDropCardFromWasteToFoundationColumn,
         onDropCardFromColumnToFoundationColumn,
         onDropCardFromFoundationColumnToColumn,

@@ -1,6 +1,6 @@
 import { useDrop } from "react-dnd";
 import type { TCard } from "../../helper";
-import { useGameContext } from "../../GameContext";
+import { useGameContext } from "../../context/GameContext";
 import { FoundationsCard } from "../FoundationCard/FoundationCard";
 
 interface FoundationsColumnsProps {
