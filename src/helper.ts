@@ -109,7 +109,7 @@ export const canMoveCardToFoundationColumn = (card: TCard, columnIndex: number, 
     return card.rank === "A";
   }
 
-  if (getCardSuitColor(card.suit) !== getCardSuitColor(lastCardInColumn.suit)) {
+  if (card.suit !== lastCardInColumn.suit) {
     return false;
   }
 
