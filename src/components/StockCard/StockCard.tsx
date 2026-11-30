@@ -1,13 +1,8 @@
+import { useGameContext } from "../../GameContext";
 import "./StockCard.css";
 
-interface StockCardProps {
-  stockCardClick: () => void;
-}
+export const StockCard = () => {
+  const { stockCardClick } = useGameContext();
 
-export const StockCard = ({ stockCardClick }: StockCardProps) => {
-  const handleClick = () => {
-    stockCardClick();
-  };
-
-  return <div className="card-stock card-stock_back" onClick={handleClick}></div>;
+  return <div className="card-stock card-stock_back" onClick={stockCardClick}></div>;
 };

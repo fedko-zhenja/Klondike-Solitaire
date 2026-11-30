@@ -1,16 +1,13 @@
 import { useDrop } from "react-dnd";
 import { useState } from "react";
 import { ColumnCard } from "../ColumnCard/ColumnCard";
+import { useGameContext } from "../../GameContext";
 import type { TCard } from "../../helper";
 import "./Column.css";
 
 interface ColumnProps {
   columnIndex: number;
   cards: TCard[];
-  onDropCardFromWasteToColumn: (card: TCard, columnIndex: number) => void;
-  canMoveCardToColumn: (card: TCard, columnIndex: number) => boolean;
-  onDropCardFromColumnToOtherColumn: (movingCards: TCard[], cardIndex: number, cardColumnIndex: number, columnIndex: number) => void;
-  onDropCardFromFoundationColumnToColumn: (card: TCard, cardColumnIndex: number, columnIndex: number) => void;
 }
 
 type WasteDragItem = {
@@ -34,7 +31,8 @@ type FoundationDragItem = {
 
 type DragItem = WasteDragItem | ColumnDragItem | FoundationDragItem;
 
-export const Column = ({ columnIndex, cards, onDropCardFromWasteToColumn, canMoveCardToColumn, onDropCardFromColumnToOtherColumn, onDropCardFromFoundationColumnToColumn }: ColumnProps) => {
+export const Column = ({ columnIndex, cards }: ColumnProps) => {
+  const { onDropCardFromWasteToColumn, canMoveCardToColumn, onDropCardFromColumnToOtherColumn, onDropCardFromFoundationColumnToColumn } = useGameContext();
   const [draggingCardIndex, setDraggingCardIndex] = useState<number | null>(null);
 
   const [{ isOver }, dropRef] = useDrop(

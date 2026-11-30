@@ -1,13 +1,11 @@
 import { useDrop } from "react-dnd";
 import type { TCard } from "../../helper";
+import { useGameContext } from "../../GameContext";
 import { FoundationsCard } from "../FoundationCard/FoundationCard";
 
 interface FoundationsColumnsProps {
   columnIndex: number;
   cards: TCard[];
-  canMoveCardToFoundationColumn: (card: TCard, columnIndex: number) => boolean;
-  onDropCardFromWasteToFoundationColumn: (card: TCard, columnIndex: number) => void;
-  onDropCardFromColumnToFoundationColumn: (card: TCard, cardColumnIndex: number, columnIndex: number) => void;
 }
 
 type WasteDragItem = {
@@ -25,7 +23,9 @@ type ColumnDragItem = {
 
 type DragItem = WasteDragItem | ColumnDragItem;
 
-export const FoundationsColumns = ({ columnIndex, cards, canMoveCardToFoundationColumn, onDropCardFromWasteToFoundationColumn, onDropCardFromColumnToFoundationColumn }: FoundationsColumnsProps) => {
+export const FoundationsColumns = ({ columnIndex, cards }: FoundationsColumnsProps) => {
+  const { canMoveCardToFoundationColumn, onDropCardFromWasteToFoundationColumn, onDropCardFromColumnToFoundationColumn } = useGameContext();
+
   const [, dropRef] = useDrop(
     () => ({
       accept: ["waste-card", "column-card"],
@@ -34,11 +34,11 @@ export const FoundationsColumns = ({ columnIndex, cards, canMoveCardToFoundation
       },
       drop: (item: DragItem) => {
         if (item.type === "waste-card") {
-          onDropCardFromWasteToFoundationColumn(item.card, columnIndex); //нужно чтоб дроп был именно на нижнюю карту?
+          onDropCardFromWasteToFoundationColumn(item.card, columnIndex);
         }
 
         if (item.type === "column-card") {
-          onDropCardFromColumnToFoundationColumn(item.card, item.cardColumnIndex, columnIndex); //нужно чтоб дроп был именно на нижнюю карту?
+          onDropCardFromColumnToFoundationColumn(item.card, item.cardColumnIndex, columnIndex);
         }
       },
     }),

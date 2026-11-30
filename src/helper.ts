@@ -29,6 +29,7 @@ export const createDeck = (): TCard[] => {
     });
   });
 
+  console.log("Deck created:", deck);
   return deck;
 };
 

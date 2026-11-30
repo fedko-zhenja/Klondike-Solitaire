@@ -7,9 +7,7 @@ import { App } from "./App.tsx";
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <DndProvider backend={HTML5Backend}>
-      <App />
-    </DndProvider>
-  </StrictMode>,
+  <DndProvider backend={HTML5Backend}>
+    <App />
+  </DndProvider>,
 );
