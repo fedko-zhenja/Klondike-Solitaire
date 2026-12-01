@@ -25,6 +25,7 @@ export const ColumnCard = ({ card, cards, columnIndex, index, isHidden, setDragg
           card,
           cardIndex: index,
           cardColumnIndex: columnIndex,
+          isLastCardInColumn: index === cards.length - 1,
           movingCards: cards.slice(index),
         };
       },

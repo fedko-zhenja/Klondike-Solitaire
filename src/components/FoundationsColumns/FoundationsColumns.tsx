@@ -18,6 +18,7 @@ type ColumnDragItem = {
   card: TCard;
   cardIndex: number;
   cardColumnIndex: number;
+  isLastCardInColumn: boolean;
   movingCards: TCard[];
 };
 
@@ -29,8 +30,12 @@ export const FoundationsColumns = ({ columnIndex, cards }: FoundationsColumnsPro
   const [, dropRef] = useDrop(
     () => ({
       accept: ["waste-card", "column-card"],
-      canDrop: ({ card }: DragItem) => {
-        return canMoveCardToFoundationColumn(card, columnIndex);
+      canDrop: (item: DragItem) => {
+        if (item.type === "column-card" && !item.isLastCardInColumn) {
+          return false;
+        }
+
+        return canMoveCardToFoundationColumn(item.card, columnIndex);
       },
       drop: (item: DragItem) => {
         if (item.type === "waste-card") {

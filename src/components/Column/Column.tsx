@@ -20,6 +20,7 @@ type ColumnDragItem = {
   card: TCard;
   cardIndex: number;
   cardColumnIndex: number;
+  isLastCardInColumn: boolean;
   movingCards: TCard[];
 };
 
