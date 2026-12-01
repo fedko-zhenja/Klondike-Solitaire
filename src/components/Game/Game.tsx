@@ -28,7 +28,7 @@ export const Game = () => {
   });
 
   const [foundationsColumns, setFoundationsColumns] = useState<TCard[][]>([[], [], [], []]);
-  const [isGameWon, setIsGameWon] = useState(false);
+  const isGameWon = isWin(foundationsColumns);
 
   const stockCardClick = useCallback(() => {
     if (stockDeck.length === 0) {
@@ -137,10 +137,6 @@ export const Game = () => {
 
         return column;
       });
-
-      if (isWin(newFoundationsColumns)) {
-        setIsGameWon(true);
-      }
 
       return newFoundationsColumns;
     });
