@@ -4,7 +4,7 @@ import { StockCard } from "../StockCard/StockCard";
 import { WasteCard } from "../WasteCard/WasteCard";
 import { FoundationsColumns } from "../FoundationsColumns/FoundationsColumns";
 import { CustomDragLayer } from "../CustomDragLayer/CustomDragLayer";
-import { createDeck, shuffleDeck, fillColumnsWithCards, openCard, isWin, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../helper";
+import { createNewGameState, openCard, isWin, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../helper";
 import type { TCard } from "../../helper";
 import { GameProvider } from "../../context/GameProvider";
 import "./Game.css";
@@ -13,22 +13,22 @@ export interface ICard {
   name: string;
 }
 
-const deck = createDeck();
-const shuffledDeck = shuffleDeck(deck);
-
 export const Game = () => {
-  const [wasteDeck, setWasteDeck] = useState<TCard[]>([]);
-  const [stockDeck, setStockDeck] = useState<TCard[]>(() => {
-    return shuffledDeck.slice(28, 52);
-  });
-
-  const [columns, setColumns] = useState<TCard[][]>(() => {
-    const emptyColumns = Array.from({ length: 7 }, () => []);
-    return fillColumnsWithCards(shuffledDeck, emptyColumns);
-  });
-
-  const [foundationsColumns, setFoundationsColumns] = useState<TCard[][]>([[], [], [], []]);
+  const [initialGameState] = useState(createNewGameState);
+  const [wasteDeck, setWasteDeck] = useState<TCard[]>(initialGameState.wasteDeck);
+  const [stockDeck, setStockDeck] = useState<TCard[]>(initialGameState.stockDeck);
+  const [columns, setColumns] = useState<TCard[][]>(initialGameState.columns);
+  const [foundationsColumns, setFoundationsColumns] = useState<TCard[][]>(initialGameState.foundationsColumns);
   const isGameWon = isWin(foundationsColumns);
+
+  const startNewGame = useCallback(() => {
+    const newGameState = createNewGameState();
+
+    setStockDeck(newGameState.stockDeck);
+    setColumns(newGameState.columns);
+    setWasteDeck(newGameState.wasteDeck);
+    setFoundationsColumns(newGameState.foundationsColumns);
+  }, []);
 
   const stockCardClick = useCallback(() => {
     if (stockDeck.length === 0) {
@@ -178,6 +178,11 @@ export const Game = () => {
       }}
     >
       <div className="game-wrapper">
+        <div className="game-controls">
+          <button className="game-controls__new-game" type="button" onClick={startNewGame}>
+            New Game
+          </button>
+        </div>
         <div className={isGameWon ? "game-won" : ""}>{isGameWon ? "WIN!" : ""}</div>
         <div className="game">
           <div className="game__top">

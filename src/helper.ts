@@ -12,8 +12,18 @@ export type TCard = {
   isFaceUp: boolean;
 };
 
+export type TGameState = {
+  wasteDeck: TCard[];
+  stockDeck: TCard[];
+  columns: TCard[][];
+  foundationsColumns: TCard[][];
+};
+
 export const arraySuits = ["hearts", "diamonds", "clubs", "spades"] as const;
 export const arrayRanks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"] as const;
+
+const COLUMN_COUNT = 7;
+const CARD_COUNT_FOR_COLUMNS = 28; // заменить
 
 export const createDeck = (): TCard[] => {
   const deck: TCard[] = [];
@@ -45,14 +55,14 @@ export const shuffleDeck = (deck: TCard[]): TCard[] => {
 };
 
 export const fillColumnsWithCards = (deck: TCard[], columns: TCard[][]) => {
-  const halfDeckForColumns = deck.slice(0, 28);
+  const cardsForColumns = deck.slice(0, CARD_COUNT_FOR_COLUMNS);
 
   let currentIndex = 0;
 
   const arrayColumnsWithCards = columns.map((_, index: number) => {
     const count = index + 1; // сколько карт в колонке
 
-    const columnCards = halfDeckForColumns.slice(currentIndex, currentIndex + count);
+    const columnCards = cardsForColumns.slice(currentIndex, currentIndex + count);
 
     columnCards[columnCards.length - 1].isFaceUp = true;
 
@@ -62,6 +72,20 @@ export const fillColumnsWithCards = (deck: TCard[], columns: TCard[][]) => {
   });
 
   return arrayColumnsWithCards;
+};
+
+export const createNewGameState = (): TGameState => {
+  const shuffledDeck = shuffleDeck(createDeck());
+
+  return {
+    wasteDeck: [],
+    stockDeck: shuffledDeck.slice(CARD_COUNT_FOR_COLUMNS),
+    columns: fillColumnsWithCards(
+      shuffledDeck,
+      Array.from({ length: COLUMN_COUNT }, () => []),
+    ),
+    foundationsColumns: [[], [], [], []],
+  };
 };
 
 const getCardSuitColor = (suit: TCard["suit"]) => {
