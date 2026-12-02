@@ -62,9 +62,12 @@ export const fillColumnsWithCards = (deck: TCard[], columns: TCard[][]) => {
   const arrayColumnsWithCards = columns.map((_, index: number) => {
     const count = index + 1; // сколько карт в колонке
 
-    const columnCards = cardsForColumns.slice(currentIndex, currentIndex + count);
-
-    columnCards[columnCards.length - 1].isFaceUp = true;
+    const columnCards = cardsForColumns
+      .slice(currentIndex, currentIndex + count)
+      .map((card, cardIndex) => ({
+        ...card,
+        isFaceUp: cardIndex === count - 1,
+      }));
 
     currentIndex += count; // сдвигаем указатель
 
