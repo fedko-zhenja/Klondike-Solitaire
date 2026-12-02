@@ -4,7 +4,7 @@ import { StockCard } from "../StockCard/StockCard";
 import { WasteCard } from "../WasteCard/WasteCard";
 import { FoundationsColumns } from "../FoundationsColumns/FoundationsColumns";
 import { CustomDragLayer } from "../CustomDragLayer/CustomDragLayer";
-import { createNewGameState, openCard, isWin, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../helper";
+import { createDeck, createNewGameState, openCard, isWin, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../helper";
 import type { TCard } from "../../helper";
 import { GameProvider } from "../../context/GameProvider";
 import "./Game.css";
@@ -14,7 +14,8 @@ export interface ICard {
 }
 
 export const Game = () => {
-  const [initialGameState] = useState(createNewGameState);
+  const [deck] = useState(createDeck);
+  const [initialGameState] = useState(() => createNewGameState(deck));
   const [wasteDeck, setWasteDeck] = useState<TCard[]>(initialGameState.wasteDeck);
   const [stockDeck, setStockDeck] = useState<TCard[]>(initialGameState.stockDeck);
   const [columns, setColumns] = useState<TCard[][]>(initialGameState.columns);
@@ -22,13 +23,13 @@ export const Game = () => {
   const isGameWon = isWin(foundationsColumns);
 
   const startNewGame = useCallback(() => {
-    const newGameState = createNewGameState();
+    const newGameState = createNewGameState(deck);
 
     setStockDeck(newGameState.stockDeck);
     setColumns(newGameState.columns);
     setWasteDeck(newGameState.wasteDeck);
     setFoundationsColumns(newGameState.foundationsColumns);
-  }, []);
+  }, [deck]);
 
   const stockCardClick = useCallback(() => {
     if (stockDeck.length === 0) {

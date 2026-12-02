@@ -77,12 +77,12 @@ export const fillColumnsWithCards = (deck: TCard[], columns: TCard[][]) => {
   return arrayColumnsWithCards;
 };
 
-export const createNewGameState = (): TGameState => {
-  const shuffledDeck = shuffleDeck(createDeck());
+export const createNewGameState = (deck: TCard[]): TGameState => {
+  const shuffledDeck = shuffleDeck(deck);
 
   return {
     wasteDeck: [],
-    stockDeck: shuffledDeck.slice(CARD_COUNT_FOR_COLUMNS),
+    stockDeck: shuffledDeck.slice(CARD_COUNT_FOR_COLUMNS).map((card) => ({ ...card })),
     columns: fillColumnsWithCards(
       shuffledDeck,
       Array.from({ length: COLUMN_COUNT }, () => []),
