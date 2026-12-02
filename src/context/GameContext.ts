@@ -9,6 +9,7 @@ export interface GameContextType {
   onDropCardFromWasteToFoundationColumn: (card: TCard, columnIndex: number) => void;
   onDropCardFromColumnToFoundationColumn: (card: TCard, cardColumnIndex: number, columnIndex: number) => void;
   onDropCardFromFoundationColumnToColumn: (card: TCard, cardColumnIndex: number, columnIndex: number) => void;
+  onDropCardFromFoundationColumnToFoundationColumn: (card: TCard, cardColumnIndex: number, columnIndex: number) => void;
   canMoveCardToFoundationColumn: (card: TCard, columnIndex: number) => boolean;
 }
 

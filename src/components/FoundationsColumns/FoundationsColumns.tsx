@@ -22,14 +22,25 @@ type ColumnDragItem = {
   movingCards: TCard[];
 };
 
-type DragItem = WasteDragItem | ColumnDragItem;
+type FoundationDragItem = {
+  type: "foundation-card";
+  card: TCard;
+  cardColumnIndex: number;
+};
+
+type DragItem = WasteDragItem | ColumnDragItem | FoundationDragItem;
 
 export const FoundationsColumns = ({ columnIndex, cards }: FoundationsColumnsProps) => {
-  const { canMoveCardToFoundationColumn, onDropCardFromWasteToFoundationColumn, onDropCardFromColumnToFoundationColumn } = useGameContext();
+  const {
+    canMoveCardToFoundationColumn,
+    onDropCardFromWasteToFoundationColumn,
+    onDropCardFromColumnToFoundationColumn,
+    onDropCardFromFoundationColumnToFoundationColumn,
+  } = useGameContext();
 
   const [, dropRef] = useDrop(
     () => ({
-      accept: ["waste-card", "column-card"],
+      accept: ["waste-card", "column-card", "foundation-card"],
       canDrop: (item: DragItem) => {
         if (item.type === "column-card" && !item.isLastCardInColumn) {
           return false;
@@ -45,9 +56,20 @@ export const FoundationsColumns = ({ columnIndex, cards }: FoundationsColumnsPro
         if (item.type === "column-card") {
           onDropCardFromColumnToFoundationColumn(item.card, item.cardColumnIndex, columnIndex);
         }
+
+        if (item.type === "foundation-card") {
+          onDropCardFromFoundationColumnToFoundationColumn(item.card, item.cardColumnIndex, columnIndex);
+        }
       },
     }),
-    [columnIndex, cards, canMoveCardToFoundationColumn, onDropCardFromWasteToFoundationColumn, onDropCardFromColumnToFoundationColumn],
+    [
+      columnIndex,
+      cards,
+      canMoveCardToFoundationColumn,
+      onDropCardFromWasteToFoundationColumn,
+      onDropCardFromColumnToFoundationColumn,
+      onDropCardFromFoundationColumnToFoundationColumn,
+    ],
   );
   return (
     <div className="game__foundation" ref={dropRef as unknown as React.Ref<HTMLDivElement>}>

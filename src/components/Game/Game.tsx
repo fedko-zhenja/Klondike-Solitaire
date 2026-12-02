@@ -165,6 +165,22 @@ export const Game = () => {
     );
   }, []);
 
+  const onDropCardFromFoundationColumnToFoundationColumn = useCallback((card: TCard, cardColumnIndex: number, columnIndex: number) => {
+    setFoundationsColumns((prev) =>
+      prev.map((column, index) => {
+        if (index === cardColumnIndex) {
+          return column.filter((item) => item.id !== card.id);
+        }
+
+        if (index === columnIndex) {
+          return [...column, card];
+        }
+
+        return column;
+      }),
+    );
+  }, []);
+
   return (
     <GameProvider
       value={{
@@ -175,6 +191,7 @@ export const Game = () => {
         onDropCardFromWasteToFoundationColumn,
         onDropCardFromColumnToFoundationColumn,
         onDropCardFromFoundationColumnToColumn,
+        onDropCardFromFoundationColumnToFoundationColumn,
         canMoveCardToFoundationColumn: handleCanMoveCardToFoundationColumn,
       }}
     >
