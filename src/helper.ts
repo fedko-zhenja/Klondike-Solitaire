@@ -1,4 +1,10 @@
-export const suitSymbols = {
+export const cardSuits = ["hearts", "diamonds", "clubs", "spades"] as const;
+export type TSuit = (typeof cardSuits)[number];
+
+export const cardRanks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"] as const;
+export type TRank = (typeof cardRanks)[number];
+
+export const cardSuitSymbols: Record<TSuit, string> = {
   hearts: "♥",
   diamonds: "♦",
   clubs: "♣",
@@ -6,8 +12,8 @@ export const suitSymbols = {
 };
 
 export type TCard = {
-  suit: "hearts" | "diamonds" | "clubs" | "spades";
-  rank: "A" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "J" | "Q" | "K";
+  suit: TSuit;
+  rank: TRank;
   id: string;
   isFaceUp: boolean;
 };
@@ -19,17 +25,14 @@ export type TGameState = {
   foundationsColumns: TCard[][];
 };
 
-export const arraySuits = ["hearts", "diamonds", "clubs", "spades"] as const;
-export const arrayRanks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"] as const;
-
 const COLUMN_COUNT = 7;
 const CARD_COUNT_FOR_COLUMNS = 28; // заменить
 
 export const createDeck = (): TCard[] => {
   const deck: TCard[] = [];
 
-  arraySuits.forEach((suit) => {
-    arrayRanks.forEach((rank) => {
+  cardSuits.forEach((suit) => {
+    cardRanks.forEach((rank) => {
       deck.push({
         suit,
         rank,

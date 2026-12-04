@@ -1,5 +1,5 @@
 import type { TCard } from "../../helper";
-import { suitSymbols } from "../../helper";
+import { cardSuitSymbols } from "../../helper";
 import { useEffect } from "react";
 import { useDrag } from "react-dnd";
 import { getEmptyImage } from "react-dnd-html5-backend";
@@ -59,7 +59,7 @@ export const ColumnCard = ({ card, cards, columnIndex, index, isHidden, setDragg
       ref={dragRef as unknown as React.Ref<HTMLDivElement>}
     >
       <span>{card.rank}</span>
-      <span>{suitSymbols[card.suit]}</span>
+      <span>{cardSuitSymbols[card.suit]}</span>
     </div>
   );
 };

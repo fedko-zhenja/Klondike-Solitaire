@@ -1,5 +1,5 @@
 import type { TCard } from "../../helper";
-import { suitSymbols } from "../../helper";
+import { cardSuitSymbols } from "../../helper";
 import { useEffect } from "react";
 import { useDrag } from "react-dnd";
 import { getEmptyImage } from "react-dnd-html5-backend";
@@ -26,7 +26,7 @@ export const WasteCard = ({ card, returnWasteCardToStock }: WasteCardProps) => {
   return (
     <div className={isDragStart ? `card-waste card-waste_${card.suit} card-waste-dragged` : `card-waste card-waste_${card.suit}`} ref={dragRef as unknown as React.Ref<HTMLDivElement>} {...(returnWasteCardToStock ? { onClick: () => returnWasteCardToStock(card) } : {})}>
       <span>{card.rank}</span>
-      <span>{suitSymbols[card.suit]}</span>
+      <span>{cardSuitSymbols[card.suit]}</span>
     </div>
   );
 };

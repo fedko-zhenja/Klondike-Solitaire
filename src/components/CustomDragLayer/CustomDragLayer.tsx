@@ -1,6 +1,6 @@
 import { useDragLayer } from "react-dnd";
 import type { TCard } from "../../helper";
-import { suitSymbols } from "../../helper";
+import { cardSuitSymbols } from "../../helper";
 import "./CustomDragLayer.css";
 
 type ColumnDragItem = {
@@ -63,7 +63,7 @@ export const CustomDragLayer = () => {
             }}
           >
             <span>{card.rank}</span>
-            <span>{suitSymbols[card.suit]}</span>
+            <span>{cardSuitSymbols[card.suit]}</span>
           </div>
         ))}
       </div>
