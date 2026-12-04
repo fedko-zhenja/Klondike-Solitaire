@@ -1,32 +1,5 @@
-export const cardSuits = ["hearts", "diamonds", "clubs", "spades"] as const;
-export type TSuit = (typeof cardSuits)[number];
-
-export const cardRanks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"] as const;
-export type TRank = (typeof cardRanks)[number];
-
-export const cardSuitSymbols: Record<TSuit, string> = {
-  hearts: "♥",
-  diamonds: "♦",
-  clubs: "♣",
-  spades: "♠",
-};
-
-export type TCard = {
-  suit: TSuit;
-  rank: TRank;
-  id: string;
-  isFaceUp: boolean;
-};
-
-export type TGameState = {
-  wasteDeck: TCard[];
-  stockDeck: TCard[];
-  columns: TCard[][];
-  foundationsColumns: TCard[][];
-};
-
-const COLUMN_COUNT = 7;
-const CARD_COUNT_FOR_COLUMNS = 28; // заменить
+import { CARD_COUNT_FOR_COLUMNS, COLUMN_COUNT, cardRanks, cardSuits } from "./data";
+import type { TCard, TGameState } from "./types";
 
 export const createDeck = (): TCard[] => {
   const deck: TCard[] = [];

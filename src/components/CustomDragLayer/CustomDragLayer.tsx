@@ -1,6 +1,6 @@
 import { useDragLayer } from "react-dnd";
-import type { TCard } from "../../helper";
-import { cardSuitSymbols } from "../../helper";
+import { cardSuitSymbols } from "../../game/data";
+import type { TCard } from "../../game/types";
 import "./CustomDragLayer.css";
 
 type ColumnDragItem = {

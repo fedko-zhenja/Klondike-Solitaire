@@ -2,7 +2,7 @@ import { useDrop } from "react-dnd";
 import { useState } from "react";
 import { ColumnCard } from "../ColumnCard/ColumnCard";
 import { useGameContext } from "../../context/GameContext";
-import type { TCard } from "../../helper";
+import type { TCard } from "../../game/types";
 import "./Column.css";
 
 interface ColumnProps {

@@ -4,8 +4,8 @@ import { StockCard } from "../StockCard/StockCard";
 import { WasteCard } from "../WasteCard/WasteCard";
 import { FoundationsColumns } from "../FoundationsColumns/FoundationsColumns";
 import { CustomDragLayer } from "../CustomDragLayer/CustomDragLayer";
-import { createDeck, createNewGameState, openCard, isWin, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../helper";
-import type { TCard } from "../../helper";
+import { createDeck, createNewGameState, openCard, isWin, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../game/helper";
+import type { TCard } from "../../game/types";
 import { GameProvider } from "../../context/GameProvider";
 import "./Game.css";
 

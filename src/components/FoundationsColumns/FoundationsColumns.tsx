@@ -1,5 +1,5 @@
 import { useDrop } from "react-dnd";
-import type { TCard } from "../../helper";
+import type { TCard } from "../../game/types";
 import { useGameContext } from "../../context/GameContext";
 import { FoundationsCard } from "../FoundationCard/FoundationCard";
 

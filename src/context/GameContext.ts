@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { TCard } from "../helper";
+import type { TCard } from "../game/types";
 
 export interface GameContextType {
   stockCardClick: () => void;

@@ -1,5 +1,5 @@
-import type { TCard } from "../../helper";
-import { cardSuitSymbols } from "../../helper";
+import { cardSuitSymbols } from "../../game/data";
+import type { TCard } from "../../game/types";
 import { useEffect } from "react";
 import { useDrag } from "react-dnd";
 import { getEmptyImage } from "react-dnd-html5-backend";
