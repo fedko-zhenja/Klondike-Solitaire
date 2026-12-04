@@ -32,6 +32,7 @@ export const Game = () => {
   }, [deck]);
 
   const stockCardClick = useCallback(() => {
+    // переименовать
     if (stockDeck.length === 0) {
       return;
     }
@@ -42,6 +43,11 @@ export const Game = () => {
     setWasteDeck((prev) => [...prev, openedCard]);
     setStockDeck((prev) => prev.slice(0, prev.length - 1));
   }, [stockDeck]);
+
+  const returnWasteCardToStock = useCallback((card: TCard) => {
+    setWasteDeck((prev) => prev.slice(0, -1));
+    setStockDeck((prev) => [...prev, { ...card, isFaceUp: false }]);
+  }, []);
 
   const handleRestartStockDeck = useCallback(() => {
     const closedCards = [...wasteDeck].reverse().map((card) => ({
@@ -220,8 +226,12 @@ export const Game = () => {
               </div>
 
               <div className="game__waste">
-                {wasteDeck.map((card) => (
-                  <WasteCard key={card.id} card={card} />
+                {wasteDeck.map((card, index) => (
+                  <WasteCard
+                    key={card.id}
+                    card={card}
+                    returnWasteCardToStock={index === wasteDeck.length - 1 ? returnWasteCardToStock : undefined}
+                  />
                 ))}
               </div>
             </div>
