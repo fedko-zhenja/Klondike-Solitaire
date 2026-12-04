@@ -1,6 +1,8 @@
 import type { TCard } from "../../helper";
 import { suitSymbols } from "../../helper";
+import { useEffect } from "react";
 import { useDrag } from "react-dnd";
+import { getEmptyImage } from "react-dnd-html5-backend";
 import "./FoundationCard.css";
 
 interface FoundationsCardProps {
@@ -9,7 +11,7 @@ interface FoundationsCardProps {
 }
 
 export const FoundationsCard = ({ card, columnIndex }: FoundationsCardProps) => {
-  const [{ isDragStart }, dragRef] = useDrag(
+  const [{ isDragStart }, dragRef, preview] = useDrag(
     {
       type: "foundation-card",
       item: { type: "foundation-card", card, cardColumnIndex: columnIndex },
@@ -20,8 +22,12 @@ export const FoundationsCard = ({ card, columnIndex }: FoundationsCardProps) => 
     [card, columnIndex],
   );
 
+  useEffect(() => {
+    preview(getEmptyImage(), { captureDraggingState: true });
+  }, [preview]);
+
   return (
-    <div className={isDragStart ? `card-foundation card-foundation_${card.suit} card-foundation_dragging` : `card-foundation card-foundation_${card.suit}`} ref={dragRef as unknown as React.Ref<HTMLDivElement>}>
+    <div className={isDragStart ? `card-foundation card-foundation_${card.suit} card-foundation-dragged` : `card-foundation card-foundation_${card.suit}`} ref={dragRef as unknown as React.Ref<HTMLDivElement>}>
       <span>{card.rank}</span>
       <span>{suitSymbols[card.suit]}</span>
     </div>

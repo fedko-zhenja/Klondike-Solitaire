@@ -1,6 +1,8 @@
 import type { TCard } from "../../helper";
 import { suitSymbols } from "../../helper";
+import { useEffect } from "react";
 import { useDrag } from "react-dnd";
+import { getEmptyImage } from "react-dnd-html5-backend";
 import "./ColumnCard.css";
 
 interface ColumnCardProps {
@@ -13,7 +15,7 @@ interface ColumnCardProps {
 }
 
 export const ColumnCard = ({ card, cards, columnIndex, index, isHidden, setDraggingCardIndex }: ColumnCardProps) => {
-  const [, dragRef] = useDrag(
+  const [, dragRef, preview] = useDrag(
     () => ({
       type: "column-card",
 
@@ -38,6 +40,10 @@ export const ColumnCard = ({ card, cards, columnIndex, index, isHidden, setDragg
     }),
     [card, index, columnIndex, cards],
   );
+
+  useEffect(() => {
+    preview(getEmptyImage(), { captureDraggingState: true });
+  }, [preview]);
 
   if (!card.isFaceUp) {
     return <div className="card column-card card-back" style={{ top: index * 38 }} />;
