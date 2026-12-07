@@ -2,6 +2,7 @@ import { useDrop } from "react-dnd";
 import { useState } from "react";
 import { ColumnCard } from "../ColumnCard/ColumnCard";
 import { useGameContext } from "../../context/GameContext";
+import type { DragItem } from "../../game/types";
 import type { TCard } from "../../game/types";
 import "./Column.css";
 
@@ -9,28 +10,6 @@ interface ColumnProps {
   columnIndex: number;
   cards: TCard[];
 }
-
-type WasteDragItem = {
-  type: "waste-card";
-  card: TCard;
-};
-
-type ColumnDragItem = {
-  type: "column-card";
-  card: TCard;
-  cardIndex: number;
-  cardColumnIndex: number;
-  isLastCardInColumn: boolean;
-  movingCards: TCard[];
-};
-
-type FoundationDragItem = {
-  type: "foundation-card";
-  card: TCard;
-  cardColumnIndex: number;
-};
-
-type DragItem = WasteDragItem | ColumnDragItem | FoundationDragItem;
 
 export const Column = ({ columnIndex, cards }: ColumnProps) => {
   const { onDropCardFromWasteToColumn, canMoveCardToColumn, onDropCardFromColumnToOtherColumn, onDropCardFromFoundationColumnToColumn } = useGameContext();

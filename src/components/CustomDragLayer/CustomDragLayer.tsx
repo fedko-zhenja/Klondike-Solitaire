@@ -1,25 +1,7 @@
 import { useDragLayer } from "react-dnd";
 import { cardSuitSymbols } from "../../game/data";
-import type { TCard } from "../../game/types";
+import type { DragItem, TCard } from "../../game/types";
 import "./CustomDragLayer.css";
-
-type ColumnDragItem = {
-  type: "column-card";
-  card: TCard;
-  movingCards: TCard[];
-};
-
-type WasteDragItem = {
-  type: "waste-card";
-  card: TCard;
-};
-
-type FoundationDragItem = {
-  type: "foundation-card";
-  card: TCard;
-};
-
-type DragItem = ColumnDragItem | WasteDragItem | FoundationDragItem;
 
 const getCardClassName = (item: DragItem, card: TCard): string => {
   if (item.type === "column-card") {

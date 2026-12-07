@@ -1,4 +1,5 @@
 import { useDrop } from "react-dnd";
+import type { DragItem } from "../../game/types";
 import type { TCard } from "../../game/types";
 import { useGameContext } from "../../context/GameContext";
 import { FoundationsCard } from "../FoundationCard/FoundationCard";
@@ -7,28 +8,6 @@ interface FoundationsColumnsProps {
   columnIndex: number;
   cards: TCard[];
 }
-
-type WasteDragItem = {
-  type: "waste-card";
-  card: TCard;
-};
-
-type ColumnDragItem = {
-  type: "column-card";
-  card: TCard;
-  cardIndex: number;
-  cardColumnIndex: number;
-  isLastCardInColumn: boolean;
-  movingCards: TCard[];
-};
-
-type FoundationDragItem = {
-  type: "foundation-card";
-  card: TCard;
-  cardColumnIndex: number;
-};
-
-type DragItem = WasteDragItem | ColumnDragItem | FoundationDragItem;
 
 export const FoundationsColumns = ({ columnIndex, cards }: FoundationsColumnsProps) => {
   const {

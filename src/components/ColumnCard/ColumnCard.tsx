@@ -1,8 +1,9 @@
 import { cardSuitSymbols } from "../../game/data";
-import type { TCard } from "../../game/types";
 import { useEffect } from "react";
 import { useDrag } from "react-dnd";
 import { getEmptyImage } from "react-dnd-html5-backend";
+import type { Dispatch, SetStateAction } from "react";
+import type { TCard } from "../../game/types";
 import "./ColumnCard.css";
 
 interface ColumnCardProps {
@@ -11,7 +12,7 @@ interface ColumnCardProps {
   columnIndex: number;
   index: number;
   isHidden: boolean;
-  setDraggingCardIndex: React.Dispatch<React.SetStateAction<number | null>>;
+  setDraggingCardIndex: Dispatch<SetStateAction<number | null>>;
 }
 
 export const ColumnCard = ({ card, cards, columnIndex, index, isHidden, setDraggingCardIndex }: ColumnCardProps) => {

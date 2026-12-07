@@ -9,10 +9,6 @@ import type { TCard } from "../../game/types";
 import { GameProvider } from "../../context/GameProvider";
 import "./Game.css";
 
-export interface ICard {
-  name: string;
-}
-
 export const Game = () => {
   const [deck] = useState(createDeck);
   const [initialGameState] = useState(() => createNewGameState(deck));

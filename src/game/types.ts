@@ -16,3 +16,25 @@ export type TGameState = {
   columns: TCard[][];
   foundationsColumns: TCard[][];
 };
+
+export type WasteDragItem = {
+  type: "waste-card";
+  card: TCard;
+};
+
+export type ColumnDragItem = {
+  type: "column-card";
+  card: TCard;
+  cardIndex: number;
+  cardColumnIndex: number;
+  isLastCardInColumn: boolean;
+  movingCards: TCard[];
+};
+
+export type FoundationDragItem = {
+  type: "foundation-card";
+  card: TCard;
+  cardColumnIndex: number;
+};
+
+export type DragItem = WasteDragItem | ColumnDragItem | FoundationDragItem; // переименовать DragItems
