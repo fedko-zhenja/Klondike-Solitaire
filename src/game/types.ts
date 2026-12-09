@@ -26,7 +26,7 @@ export type ColumnDragItem = {
   type: "column-card";
   card: TCard;
   cardIndex: number;
-  cardColumnIndex: number;
+  sourceColumnIndex: number;
   isLastCardInColumn: boolean;
   movingCards: TCard[];
 };
@@ -34,7 +34,7 @@ export type ColumnDragItem = {
 export type FoundationDragItem = {
   type: "foundation-card";
   card: TCard;
-  cardColumnIndex: number;
+  sourceColumnIndex: number;
 };
 
-export type DragItem = WasteDragItem | ColumnDragItem | FoundationDragItem; // переименовать DragItems
+export type DragItem = WasteDragItem | ColumnDragItem | FoundationDragItem;

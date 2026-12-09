@@ -9,13 +9,13 @@ import "./ColumnCard.css";
 interface ColumnCardProps {
   card: TCard;
   cards: TCard[];
-  columnIndex: number;
+  sourceColumnIndex: number;
   index: number;
   isHidden: boolean;
   setDraggingCardIndex: Dispatch<SetStateAction<number | null>>;
 }
 
-export const ColumnCard = ({ card, cards, columnIndex, index, isHidden, setDraggingCardIndex }: ColumnCardProps) => {
+export const ColumnCard = ({ card, cards, sourceColumnIndex, index, isHidden, setDraggingCardIndex }: ColumnCardProps) => {
   const [, dragRef, preview] = useDrag(
     () => ({
       type: "column-card",
@@ -27,7 +27,7 @@ export const ColumnCard = ({ card, cards, columnIndex, index, isHidden, setDragg
           type: "column-card",
           card,
           cardIndex: index,
-          cardColumnIndex: columnIndex,
+          sourceColumnIndex,
           isLastCardInColumn: index === cards.length - 1,
           movingCards: cards.slice(index),
         };
@@ -39,7 +39,7 @@ export const ColumnCard = ({ card, cards, columnIndex, index, isHidden, setDragg
         setDraggingCardIndex(null);
       },
     }),
-    [card, index, columnIndex, cards],
+    [card, index, sourceColumnIndex, cards],
   );
 
   useEffect(() => {

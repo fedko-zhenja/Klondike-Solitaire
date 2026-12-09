@@ -33,24 +33,22 @@ export const shuffleDeck = (deck: TCard[]): TCard[] => {
 export const fillColumnsWithCards = (deck: TCard[], columns: TCard[][]) => {
   const cardsForColumns = deck.slice(0, CARD_COUNT_FOR_COLUMNS);
 
-  let currentIndex = 0;
+  let nextCardIndex = 0;
 
-  const arrayColumnsWithCards = columns.map((_, index: number) => {
-    const count = index + 1; // сколько карт в колонке
+  const columnsWithCards = columns.map((_, index: number) => {
+    const cardCountInColumn = index + 1;
 
-    const columnCards = cardsForColumns
-      .slice(currentIndex, currentIndex + count)
-      .map((card, cardIndex) => ({
-        ...card,
-        isFaceUp: cardIndex === count - 1,
-      }));
+    const columnCards = cardsForColumns.slice(nextCardIndex, nextCardIndex + cardCountInColumn).map((card, cardIndex) => ({
+      ...card,
+      isFaceUp: cardIndex === cardCountInColumn - 1,
+    }));
 
-    currentIndex += count; // сдвигаем указатель
+    nextCardIndex += cardCountInColumn;
 
     return columnCards;
   });
 
-  return arrayColumnsWithCards;
+  return columnsWithCards;
 };
 
 export const createNewGameState = (deck: TCard[]): TGameState => {
@@ -83,8 +81,8 @@ export const openCard = (card: TCard): TCard => {
   return { ...card, isFaceUp: true };
 };
 
-export const canMoveCardToColumn = (card: TCard, columnIndex: number, columns: TCard[][]): boolean => {
-  const lastCardInColumn = columns[columnIndex][columns[columnIndex].length - 1];
+export const canMoveCardToColumn = (card: TCard, targetColumnIndex: number, columns: TCard[][]): boolean => {
+  const lastCardInColumn = columns[targetColumnIndex][columns[targetColumnIndex].length - 1];
 
   if (!lastCardInColumn) {
     return card.rank === "K";
@@ -101,12 +99,12 @@ export const canMoveCardToColumn = (card: TCard, columnIndex: number, columns: T
   return true;
 };
 
-export const isWin = (foundationsColumns: TCard[][]): boolean => {
+export const areAllFoundationColumnsFull = (foundationsColumns: TCard[][]): boolean => {
   return foundationsColumns.every((column) => column.length === 13);
 };
 
-export const canMoveCardToFoundationColumn = (card: TCard, columnIndex: number, foundationsColumns: TCard[][]): boolean => {
-  const lastCardInColumn = foundationsColumns[columnIndex][foundationsColumns[columnIndex].length - 1];
+export const canMoveCardToFoundationColumn = (card: TCard, targetColumnIndex: number, foundationsColumns: TCard[][]): boolean => {
+  const lastCardInColumn = foundationsColumns[targetColumnIndex][foundationsColumns[targetColumnIndex].length - 1];
 
   if (!lastCardInColumn) {
     return card.rank === "A";

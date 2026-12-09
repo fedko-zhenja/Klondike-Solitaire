@@ -7,11 +7,11 @@ import type { TCard } from "../../game/types";
 import "./Column.css";
 
 interface ColumnProps {
-  columnIndex: number;
+  targetColumnIndex: number;
   cards: TCard[];
 }
 
-export const Column = ({ columnIndex, cards }: ColumnProps) => {
+export const Column = ({ targetColumnIndex, cards }: ColumnProps) => {
   const { onDropCardFromWasteToColumn, canMoveCardToColumn, onDropCardFromColumnToOtherColumn, onDropCardFromFoundationColumnToColumn } = useGameContext();
   const [draggingCardIndex, setDraggingCardIndex] = useState<number | null>(null);
 
@@ -20,20 +20,20 @@ export const Column = ({ columnIndex, cards }: ColumnProps) => {
       accept: ["waste-card", "column-card", "foundation-card"],
 
       canDrop: (item: DragItem) => {
-        return canMoveCardToColumn(item.card, columnIndex);
+        return canMoveCardToColumn(item.card, targetColumnIndex);
       },
 
       drop: (item: DragItem) => {
         if (item.type === "waste-card") {
-          onDropCardFromWasteToColumn(item.card, columnIndex);
+          onDropCardFromWasteToColumn(item.card, targetColumnIndex);
         }
 
         if (item.type === "column-card") {
-          onDropCardFromColumnToOtherColumn(item.movingCards, item.cardIndex, item.cardColumnIndex, columnIndex);
+          onDropCardFromColumnToOtherColumn(item.movingCards, item.cardIndex, item.sourceColumnIndex, targetColumnIndex);
         }
 
         if (item.type === "foundation-card") {
-          onDropCardFromFoundationColumnToColumn(item.card, item.cardColumnIndex, columnIndex);
+          onDropCardFromFoundationColumnToColumn(item.card, item.sourceColumnIndex, targetColumnIndex);
         }
       },
 
@@ -41,7 +41,7 @@ export const Column = ({ columnIndex, cards }: ColumnProps) => {
         isOver: monitor.isOver(),
       }),
     }),
-    [columnIndex, cards, canMoveCardToColumn, onDropCardFromWasteToColumn, onDropCardFromColumnToOtherColumn, onDropCardFromFoundationColumnToColumn],
+    [targetColumnIndex, cards, canMoveCardToColumn, onDropCardFromWasteToColumn, onDropCardFromColumnToOtherColumn, onDropCardFromFoundationColumnToColumn],
   );
 
   return (
@@ -49,7 +49,7 @@ export const Column = ({ columnIndex, cards }: ColumnProps) => {
       {cards.map((card, index) => {
         const isHidden = draggingCardIndex !== null && index >= draggingCardIndex;
 
-        return <ColumnCard key={card.id} card={card} cards={cards} columnIndex={columnIndex} index={index} isHidden={isHidden} setDraggingCardIndex={setDraggingCardIndex} />;
+        return <ColumnCard key={card.id} card={card} cards={cards} sourceColumnIndex={targetColumnIndex} index={index} isHidden={isHidden} setDraggingCardIndex={setDraggingCardIndex} />;
       })}
     </div>
   );

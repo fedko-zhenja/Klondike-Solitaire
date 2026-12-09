@@ -7,10 +7,10 @@ import "./WasteCard.css";
 
 interface WasteCardProps {
   card: TCard;
-  returnWasteCardToStock?: (card: TCard) => void;
+  moveTopCardFromWasteToStock?: (card: TCard) => void;
 }
 
-export const WasteCard = ({ card, returnWasteCardToStock }: WasteCardProps) => {
+export const WasteCard = ({ card, moveTopCardFromWasteToStock }: WasteCardProps) => {
   const [{ isDragStart }, dragRef, preview] = useDrag({
     type: "waste-card",
     item: { type: "waste-card", card },
@@ -24,7 +24,7 @@ export const WasteCard = ({ card, returnWasteCardToStock }: WasteCardProps) => {
   }, [preview]);
 
   return (
-    <div className={isDragStart ? `card-waste card-waste_${card.suit} card-waste-dragged` : `card-waste card-waste_${card.suit}`} ref={dragRef as unknown as React.Ref<HTMLDivElement>} {...(returnWasteCardToStock ? { onClick: () => returnWasteCardToStock(card) } : {})}>
+    <div className={isDragStart ? `card-waste card-waste_${card.suit} card-waste-dragged` : `card-waste card-waste_${card.suit}`} ref={dragRef as unknown as React.Ref<HTMLDivElement>} {...(moveTopCardFromWasteToStock ? { onClick: () => moveTopCardFromWasteToStock(card) } : {})}>
       <span>{card.rank}</span>
       <span>{cardSuitSymbols[card.suit]}</span>
     </div>

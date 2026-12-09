@@ -2,9 +2,9 @@ import { useState, useCallback } from "react";
 import { Column } from "../Column/Column";
 import { StockCard } from "../StockCard/StockCard";
 import { WasteCard } from "../WasteCard/WasteCard";
-import { FoundationsColumns } from "../FoundationsColumns/FoundationsColumns";
+import { FoundationColumn } from "../FoundationColumn/FoundationColumn";
 import { CustomDragLayer } from "../CustomDragLayer/CustomDragLayer";
-import { createDeck, createNewGameState, openCard, isWin, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../game/helper";
+import { createDeck, createNewGameState, openCard, areAllFoundationColumnsFull, canMoveCardToColumn, canMoveCardToFoundationColumn } from "../../game/helper";
 import type { TCard } from "../../game/types";
 import { GameProvider } from "../../context/GameProvider";
 import "./Game.css";
@@ -15,8 +15,8 @@ export const Game = () => {
   const [wasteDeck, setWasteDeck] = useState<TCard[]>(initialGameState.wasteDeck);
   const [stockDeck, setStockDeck] = useState<TCard[]>(initialGameState.stockDeck);
   const [columns, setColumns] = useState<TCard[][]>(initialGameState.columns);
-  const [foundationsColumns, setFoundationsColumns] = useState<TCard[][]>(initialGameState.foundationsColumns);
-  const isGameWon = isWin(foundationsColumns);
+  const [foundationColumns, setFoundationColumns] = useState<TCard[][]>(initialGameState.foundationsColumns);
+  const isGameWon = areAllFoundationColumnsFull(foundationColumns);
 
   const startNewGame = useCallback(() => {
     const newGameState = createNewGameState(deck);
@@ -24,11 +24,10 @@ export const Game = () => {
     setStockDeck(newGameState.stockDeck);
     setColumns(newGameState.columns);
     setWasteDeck(newGameState.wasteDeck);
-    setFoundationsColumns(newGameState.foundationsColumns);
+    setFoundationColumns(newGameState.foundationsColumns);
   }, [deck]);
 
-  const stockCardClick = useCallback(() => {
-    // переименовать
+  const moveTopCardFromStockToWaste = useCallback(() => {
     if (stockDeck.length === 0) {
       return;
     }
@@ -40,12 +39,12 @@ export const Game = () => {
     setStockDeck((prev) => prev.slice(0, prev.length - 1));
   }, [stockDeck]);
 
-  const returnWasteCardToStock = useCallback((card: TCard) => {
+  const moveTopCardFromWasteToStock = useCallback((card: TCard) => {
     setWasteDeck((prev) => prev.slice(0, -1));
     setStockDeck((prev) => [...prev, { ...card, isFaceUp: false }]);
   }, []);
 
-  const handleRestartStockDeck = useCallback(() => {
+  const moveAllCardsFromWasteToStock = useCallback(() => {
     const closedCards = [...wasteDeck].reverse().map((card) => ({
       ...card,
       isFaceUp: false,
@@ -55,12 +54,12 @@ export const Game = () => {
     setWasteDeck([]);
   }, [wasteDeck]);
 
-  const onDropCardFromWasteToColumn = useCallback((card: TCard, columnIndex: number) => {
+  const onDropCardFromWasteToColumn = useCallback((card: TCard, targetColumnIndex: number) => {
     setWasteDeck((prev) => prev.filter((item) => item.id !== card.id));
 
     setColumns((prev) =>
       prev.map((column, index) => {
-        if (index === columnIndex) {
+        if (index === targetColumnIndex) {
           return [...column, card];
         }
 
@@ -70,16 +69,16 @@ export const Game = () => {
   }, []);
 
   const handleCanMoveCardToColumn = useCallback(
-    (card: TCard, columnIndex: number) => {
-      return canMoveCardToColumn(card, columnIndex, columns);
+    (card: TCard, targetColumnIndex: number) => {
+      return canMoveCardToColumn(card, targetColumnIndex, columns);
     },
     [columns],
   );
 
-  const onDropCardFromColumnToOtherColumn = useCallback((movingCards: TCard[], cardIndex: number, cardColumnIndex: number, columnIndex: number) => {
+  const onDropCardFromColumnToOtherColumn = useCallback((movingCards: TCard[], cardIndex: number, sourceColumnIndex: number, targetColumnIndex: number) => {
     setColumns((prev) =>
       prev.map((column, index) => {
-        if (index === cardColumnIndex) {
+        if (index === sourceColumnIndex) {
           const newColumn = column.slice(0, cardIndex);
           if (newColumn.length === 0) return newColumn;
 
@@ -88,7 +87,7 @@ export const Game = () => {
           const updatedLastCard = openCard(newColumn[lastIndex]);
 
           return [...newColumn.slice(0, lastIndex), updatedLastCard];
-        } else if (index === columnIndex) {
+        } else if (index === targetColumnIndex) {
           return [...column, ...movingCards];
         }
         return column;
@@ -97,18 +96,18 @@ export const Game = () => {
   }, []);
 
   const handleCanMoveCardToFoundationColumn = useCallback(
-    (card: TCard, columnIndex: number) => {
-      return canMoveCardToFoundationColumn(card, columnIndex, foundationsColumns);
+    (card: TCard, targetColumnIndex: number) => {
+      return canMoveCardToFoundationColumn(card, targetColumnIndex, foundationColumns);
     },
-    [foundationsColumns],
+    [foundationColumns],
   );
 
-  const onDropCardFromWasteToFoundationColumn = useCallback((card: TCard, columnIndex: number) => {
+  const onDropCardFromWasteToFoundationColumn = useCallback((card: TCard, targetColumnIndex: number) => {
     setWasteDeck((prev) => prev.filter((item) => item.id !== card.id));
 
-    setFoundationsColumns((prev) =>
+    setFoundationColumns((prev) =>
       prev.map((column, index) => {
-        if (index === columnIndex) {
+        if (index === targetColumnIndex) {
           return [...column, card];
         } else {
           return column;
@@ -117,10 +116,10 @@ export const Game = () => {
     );
   }, []);
 
-  const onDropCardFromColumnToFoundationColumn = useCallback((card: TCard, cardColumnIndex: number, columnIndex: number) => {
+  const onDropCardFromColumnToFoundationColumn = useCallback((card: TCard, sourceColumnIndex: number, targetColumnIndex: number) => {
     setColumns((prev) =>
       prev.map((column, index) => {
-        if (index === cardColumnIndex) {
+        if (index === sourceColumnIndex) {
           const newColumn = column.filter((item) => item.id !== card.id);
           if (newColumn.length === 0) return newColumn;
           const lastIndex = newColumn.length - 1;
@@ -132,9 +131,9 @@ export const Game = () => {
       }),
     );
 
-    setFoundationsColumns((prev) => {
+    setFoundationColumns((prev) => {
       const newFoundationsColumns = prev.map((column, index) => {
-        if (index === columnIndex) {
+        if (index === targetColumnIndex) {
           return [...column, card];
         }
 
@@ -145,10 +144,10 @@ export const Game = () => {
     });
   }, []);
 
-  const onDropCardFromFoundationColumnToColumn = useCallback((card: TCard, cardColumnIndex: number, columnIndex: number) => {
-    setFoundationsColumns((prev) =>
+  const onDropCardFromFoundationColumnToColumn = useCallback((card: TCard, sourceColumnIndex: number, targetColumnIndex: number) => {
+    setFoundationColumns((prev) =>
       prev.map((column, index) => {
-        if (index === cardColumnIndex) {
+        if (index === sourceColumnIndex) {
           return column.filter((item) => item.id !== card.id);
         } else {
           return column;
@@ -158,7 +157,7 @@ export const Game = () => {
 
     setColumns((prev) =>
       prev.map((column, index) => {
-        if (index === columnIndex) {
+        if (index === targetColumnIndex) {
           return [...column, card];
         }
 
@@ -167,14 +166,14 @@ export const Game = () => {
     );
   }, []);
 
-  const onDropCardFromFoundationColumnToFoundationColumn = useCallback((card: TCard, cardColumnIndex: number, columnIndex: number) => {
-    setFoundationsColumns((prev) =>
+  const onDropCardFromFoundationColumnToFoundationColumn = useCallback((card: TCard, sourceColumnIndex: number, targetColumnIndex: number) => {
+    setFoundationColumns((prev) =>
       prev.map((column, index) => {
-        if (index === cardColumnIndex) {
+        if (index === sourceColumnIndex) {
           return column.filter((item) => item.id !== card.id);
         }
 
-        if (index === columnIndex) {
+        if (index === targetColumnIndex) {
           return [...column, card];
         }
 
@@ -186,7 +185,7 @@ export const Game = () => {
   return (
     <GameProvider
       value={{
-        stockCardClick,
+        moveTopCardFromStockToWaste,
         onDropCardFromWasteToColumn,
         canMoveCardToColumn: handleCanMoveCardToColumn,
         onDropCardFromColumnToOtherColumn,
@@ -215,7 +214,7 @@ export const Game = () => {
                 {stockDeck.length ? (
                   ""
                 ) : (
-                  <div className="game__stock_restart-btn" onClick={handleRestartStockDeck}>
+                  <div className="game__stock_restart-btn" onClick={moveAllCardsFromWasteToStock}>
                     ↻
                   </div>
                 )}
@@ -223,18 +222,14 @@ export const Game = () => {
 
               <div className="game__waste">
                 {wasteDeck.map((card, index) => (
-                  <WasteCard
-                    key={card.id}
-                    card={card}
-                    returnWasteCardToStock={index === wasteDeck.length - 1 ? returnWasteCardToStock : undefined}
-                  />
+                  <WasteCard key={card.id} card={card} moveTopCardFromWasteToStock={index === wasteDeck.length - 1 ? moveTopCardFromWasteToStock : undefined} />
                 ))}
               </div>
             </div>
 
             <div className="game__foundations">
-              {foundationsColumns.map((column, index) => (
-                <FoundationsColumns key={index} columnIndex={index} cards={column} />
+              {foundationColumns.map((column, index) => (
+                <FoundationColumn key={index} targetColumnIndex={index} cards={column} />
               ))}
             </div>
           </div>
@@ -242,7 +237,7 @@ export const Game = () => {
           <div className="game__bottom">
             <div className="game__tableau">
               {columns.map((column, index) => (
-                <Column key={index} columnIndex={index} cards={column} />
+                <Column key={index} targetColumnIndex={index} cards={column} />
               ))}
             </div>
           </div>

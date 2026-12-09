@@ -2,14 +2,14 @@ import { useDrop } from "react-dnd";
 import type { DragItem } from "../../game/types";
 import type { TCard } from "../../game/types";
 import { useGameContext } from "../../context/GameContext";
-import { FoundationsCard } from "../FoundationCard/FoundationCard";
+import { FoundationCard } from "../FoundationCard/FoundationCard";
 
-interface FoundationsColumnsProps {
-  columnIndex: number;
+interface FoundationColumnProps {
+  targetColumnIndex: number;
   cards: TCard[];
 }
 
-export const FoundationsColumns = ({ columnIndex, cards }: FoundationsColumnsProps) => {
+export const FoundationColumn = ({ targetColumnIndex, cards }: FoundationColumnProps) => {
   const {
     canMoveCardToFoundationColumn,
     onDropCardFromWasteToFoundationColumn,
@@ -25,24 +25,24 @@ export const FoundationsColumns = ({ columnIndex, cards }: FoundationsColumnsPro
           return false;
         }
 
-        return canMoveCardToFoundationColumn(item.card, columnIndex);
+        return canMoveCardToFoundationColumn(item.card, targetColumnIndex);
       },
       drop: (item: DragItem) => {
         if (item.type === "waste-card") {
-          onDropCardFromWasteToFoundationColumn(item.card, columnIndex);
+          onDropCardFromWasteToFoundationColumn(item.card, targetColumnIndex);
         }
 
         if (item.type === "column-card") {
-          onDropCardFromColumnToFoundationColumn(item.card, item.cardColumnIndex, columnIndex);
+          onDropCardFromColumnToFoundationColumn(item.card, item.sourceColumnIndex, targetColumnIndex);
         }
 
         if (item.type === "foundation-card") {
-          onDropCardFromFoundationColumnToFoundationColumn(item.card, item.cardColumnIndex, columnIndex);
+          onDropCardFromFoundationColumnToFoundationColumn(item.card, item.sourceColumnIndex, targetColumnIndex);
         }
       },
     }),
     [
-      columnIndex,
+      targetColumnIndex,
       cards,
       canMoveCardToFoundationColumn,
       onDropCardFromWasteToFoundationColumn,
@@ -53,7 +53,7 @@ export const FoundationsColumns = ({ columnIndex, cards }: FoundationsColumnsPro
   return (
     <div className="game__foundation" ref={dropRef as unknown as React.Ref<HTMLDivElement>}>
       {cards.map((card) => (
-        <FoundationsCard key={card.id} card={card} columnIndex={columnIndex} />
+        <FoundationCard key={card.id} card={card} sourceColumnIndex={targetColumnIndex} />
       ))}
     </div>
   );

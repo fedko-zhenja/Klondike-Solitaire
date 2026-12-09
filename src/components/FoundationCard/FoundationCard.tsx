@@ -5,21 +5,21 @@ import { getEmptyImage } from "react-dnd-html5-backend";
 import type { TCard } from "../../game/types";
 import "./FoundationCard.css";
 
-interface FoundationsCardProps {
+interface FoundationCardProps {
   card: TCard;
-  columnIndex: number;
+  sourceColumnIndex: number;
 }
 
-export const FoundationsCard = ({ card, columnIndex }: FoundationsCardProps) => {
+export const FoundationCard = ({ card, sourceColumnIndex }: FoundationCardProps) => {
   const [{ isDragStart }, dragRef, preview] = useDrag(
     {
       type: "foundation-card",
-      item: { type: "foundation-card", card, cardColumnIndex: columnIndex },
+      item: { type: "foundation-card", card, sourceColumnIndex },
       collect: (monitor) => ({
         isDragStart: monitor.isDragging(),
       }),
     },
-    [card, columnIndex],
+    [card, sourceColumnIndex],
   );
 
   useEffect(() => {
