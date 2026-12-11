@@ -1,17 +1,25 @@
 .game-wrapper {
+  --card-width: clamp(56px, 10vw, 110px);
+  --card-height: clamp(76.36px, 13.6364vw, 150px);
+  --tableau-card-offset: clamp(19.35px, 3.4545vw, 38px);
+  --pile-gap: clamp(8px, 1.45vw, 16px);
+
+  position: relative;
   width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   gap: 10px;
   align-items: center;
-  justify-content: center;
+  box-sizing: border-box;
 }
 
 .game-controls {
   width: 100%;
+  max-width: 1000px;
   display: flex;
-  justify-content: left;
-  /* padding-top: 20px; */
+  box-sizing: border-box;
+  padding: 0 20px;
 }
 
 .game-controls__new-game {
@@ -19,70 +27,78 @@
   border: 1px solid #ccc;
   border-radius: 6px;
   background-color: #cdcdcd;
-  /* color: #222; */
   font-size: 16px;
   cursor: pointer;
 }
 
 .game {
-  /* width: 46%; */
+  width: 100%;
+  max-width: 1000px;
+  min-width: 0;
   padding: 20px;
+  box-sizing: border-box;
 }
 
 .game__top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
+  gap: var(--pile-gap);
   margin-bottom: 30px;
 }
 
 .game__deck {
   display: flex;
-  gap: 16px;
+  gap: var(--pile-gap);
 }
 
 .game__stock,
 .game__waste,
-.game__foundation,
-.game__column {
+.game__foundation {
   border: 1px solid #ccc;
-  border-radius: 8px;
-}
-
-.game__stock,
-.game__waste,
-.game__foundation,
-.game__column {
-  width: 110px;
-  height: 150px;
+  width: var(--card-width);
+  aspect-ratio: 11 / 15;
   background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
 .game__foundations {
   display: flex;
-  gap: 16px;
+  gap: var(--pile-gap);
 }
 
 .game__bottom {
   width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 .game__tableau {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  align-items: flex-start;
+  gap: var(--pile-gap);
+  width: 100%;
+  min-width: max-content;
 }
 
 .game__stock {
   position: relative;
-
+  flex: 0 0 var(--card-width);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.game__waste,
+.game__foundation {
+  flex: 0 0 var(--card-width);
+}
+
 .game__stock_restart-btn {
-  font-size: 40px;
+  font-size: clamp(24px, 3.64vw, 40px);
   color: #cdcdcd;
   cursor: pointer;
   user-select: none;
@@ -93,8 +109,22 @@
   top: 100px;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 100px;
+  font-size: clamp(48px, 9.1vw, 100px);
   color: #4bff51;
   font-weight: bold;
   z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .game {
+    padding: 12px;
+  }
+
+  .game-controls {
+    padding: 0 12px;
+  }
+
+  .game__top {
+    margin-bottom: 20px;
+  }
 }

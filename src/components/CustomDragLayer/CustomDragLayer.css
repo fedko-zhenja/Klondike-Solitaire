@@ -7,8 +7,18 @@
 
 .custom-drag-layer__cards {
   position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: var(--card-width);
 }
 
-.custom-drag-layer__cards .card {
-  position: absolute;
+.custom-drag-layer__cards > .card,
+.custom-drag-layer__cards > .card-waste,
+.custom-drag-layer__cards > .card-foundation {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.custom-drag-layer__cards > .column-card + .column-card {
+  margin-top: calc(var(--tableau-card-offset) - var(--card-height));
 }

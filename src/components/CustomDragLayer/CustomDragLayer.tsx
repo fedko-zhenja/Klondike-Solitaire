@@ -1,6 +1,7 @@
 import { useDragLayer } from "react-dnd";
 import { cardSuitSymbols } from "../../game/data";
 import type { DragItem, TCard } from "../../game/types";
+import "../Card.css";
 import "./CustomDragLayer.css";
 
 const getCardClassName = (item: DragItem, card: TCard): string => {
@@ -36,13 +37,10 @@ export const CustomDragLayer = () => {
           transform: `translate(${currentOffset.x}px, ${currentOffset.y}px)`,
         }}
       >
-        {cards.map((card, index) => (
+        {cards.map((card) => (
           <div
             key={card.id}
             className={getCardClassName(item, card)}
-            style={{
-              top: item.type === "column-card" ? `${index * 38}px` : 0,
-            }}
           >
             <span>{card.rank}</span>
             <span>{cardSuitSymbols[card.suit]}</span>

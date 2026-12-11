@@ -4,6 +4,7 @@ import { useDrag } from "react-dnd";
 import { getEmptyImage } from "react-dnd-html5-backend";
 import type { Dispatch, SetStateAction } from "react";
 import type { TCard } from "../../game/types";
+import "../Card.css";
 import "./ColumnCard.css";
 
 interface ColumnCardProps {
@@ -47,14 +48,13 @@ export const ColumnCard = ({ card, cards, sourceColumnIndex, index, isHidden, se
   }, [preview]);
 
   if (!card.isFaceUp) {
-    return <div className="card column-card card-back" style={{ top: index * 38 }} />;
+    return <div className="card column-card card-back" />;
   }
 
   return (
     <div
       className={`card column-card card-${card.suit}`}
       style={{
-        top: index * 38,
         opacity: isHidden ? 0 : 1,
       }}
       ref={dragRef as unknown as React.Ref<HTMLDivElement>}

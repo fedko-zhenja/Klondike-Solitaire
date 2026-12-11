@@ -1,5 +1,5 @@
 import { useGameContext } from "../../context/GameContext";
-import "./StockCard.css";
+import "../Card.css";
 
 export const StockCard = () => {
   const { moveTopCardFromStockToWaste } = useGameContext();
