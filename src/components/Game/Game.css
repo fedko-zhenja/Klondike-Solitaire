@@ -2,7 +2,6 @@
   --card-width: clamp(56px, 10vw, 110px);
   --card-height: clamp(76.36px, 13.6364vw, 150px);
   --tableau-card-offset: clamp(19.35px, 3.4545vw, 38px);
-  --pile-gap: clamp(8px, 1.45vw, 16px);
 
   position: relative;
   width: 100%;
@@ -35,22 +34,33 @@
   width: 100%;
   max-width: 1000px;
   min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding: 20px;
   box-sizing: border-box;
 }
 
 .game__top {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(7, var(--card-width));
   justify-content: space-between;
   align-items: flex-start;
-  gap: var(--pile-gap);
+  column-gap: 16px;
+  width: 100%;
+  min-width: max-content;
   margin-bottom: 30px;
 }
 
 .game__deck {
-  display: flex;
-  gap: var(--pile-gap);
+  display: contents;
+}
+
+.game__deck > .game__stock {
+  grid-column: 1;
+}
+
+.game__deck > .game__waste {
+  grid-column: 2;
 }
 
 .game__stock,
@@ -65,36 +75,44 @@
 }
 
 .game__foundations {
-  display: flex;
-  gap: var(--pile-gap);
+  display: contents;
+}
+
+.game__foundations > .game__foundation:nth-child(1) {
+  grid-column: 4;
+}
+
+.game__foundations > .game__foundation:nth-child(2) {
+  grid-column: 5;
+}
+
+.game__foundations > .game__foundation:nth-child(3) {
+  grid-column: 6;
+}
+
+.game__foundations > .game__foundation:nth-child(4) {
+  grid-column: 7;
 }
 
 .game__bottom {
   width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
 }
 
 .game__tableau {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(7, var(--card-width));
   justify-content: space-between;
   align-items: flex-start;
-  gap: var(--pile-gap);
+  column-gap: 16px;
   width: 100%;
   min-width: max-content;
 }
 
 .game__stock {
   position: relative;
-  flex: 0 0 var(--card-width);
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.game__waste,
-.game__foundation {
-  flex: 0 0 var(--card-width);
 }
 
 .game__stock_restart-btn {

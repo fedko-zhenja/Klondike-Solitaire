@@ -1,6 +1,5 @@
 .game__column {
   position: relative;
-  flex: 0 0 var(--card-width);
   width: var(--card-width);
   aspect-ratio: 11 / 15;
   display: flex;
