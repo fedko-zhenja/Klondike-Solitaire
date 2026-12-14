@@ -36,6 +36,13 @@ Build for production:
 npm run build
 ```
 
+## Deployment
+
+Pushing to the `main` branch builds and deploys the site to GitHub Pages.
+In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
+The site URL is <https://fedko-zhenja.github.io/Klondike-Solitaire/>.
+
 ## Purpose of the Project
 
 The main goal of this project was to practice:
